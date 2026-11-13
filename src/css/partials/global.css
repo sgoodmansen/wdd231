@@ -103,7 +103,97 @@ a:hover {
 }
 
 .global-nav.show {
-  max-height: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* Remove bullets and default list spacing */
+.global-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Give each section heading room to wrap */
+.global-nav__section-heading{
+  margin: 0;
+  padding: 1rem;
+  font-size: 1.25rem;
+  color: #8ecae6;
+}
+
+.global-nav__section-heading:nth-of-type(2) {
+  color: #a3d977;
+}
+
+/* Place the category link and arrow button side by side */
+.global-nav__split-button {
+  display: flex;
+  background-color: var(--bs-gray-800, #343a40);
+}
+
+.global-nav__split-button > a {
+  flex: 1;
+  padding: 1rem;
+}
+
+/* Make the arrow button square */
+.global-nav__split-button__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.global-nav__split-button__toggle:hover {
+  background-color: var(--bs-gray-900, #212529);
+}
+
+/* Style category links and submenu links */
+.global-nav a {
+  display: block;
+  color: white;
+  text-decoration: none;
+}
+
+.global-nav a:hover {
+  text-decoration: underline;
+}
+
+.global-nav__list > li >ul a {
+  padding: 0.75rem 1.5rem;
+}
+
+/* Submenus start closed */
+.global-nav__list > li > ul {
+  max-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: max-height 0.4s ease;
+}
+
+/* Allow enough room for the four submenu links */
+.global-nav__list > li > ul.is-open {
+  max-height: 20rem;
+  visibility: visible;
+}
+
+/* Turn the arrow upward when its submenu opens */
+.global-nav__split-button__toggle svg {
+  transition: transform 0.4s ease;
+}
+
+.global-nav__split-button__toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.global-nav__split-button__toggle svg {
+  --icon-color: white;
 }
 
 .global-header__right {
@@ -146,4 +236,56 @@ a:hover {
   display: flex;
   align-items: center;
   padding: 0 1rem;
+}
+
+@media (min-width: 900px) {
+  /* Hide the "Explore this Park" heading and list */
+  .global-nav__section-heading:first-of-type,
+  .global-nav > .global-nav__list:first-of-type {
+    display: none;
+  }
+
+  /* Arrange the NPS categories in columns */
+  .global-nav > .global-nav__list:last-of-type {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 2rem;
+    padding: 1rem;
+  }
+
+  /* Give each category an equal share of the space */
+  .global-nav > .global-nav__list:last-of-type > li {
+    flex: 1;
+  }
+
+  /* Use the black menu background for category rows */
+  .global-nav__split-button {
+    background: transparent;
+  }
+
+  .global-nav__split-button > a {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  /* All submenu links stay visible on wide screens */
+  .global-nav__list > li > ul {
+    max-height: none;
+    overflow: visible;
+    visibility: visible;
+  }
+
+  /* Override the mobile open-state height too */
+  .global-nav__list > li > ul.is-open {
+    max-height: none;
+  }
+
+  /* Wide screens do not need submenu toggle buttons */
+  .global-nav__split-button__toggle {
+    display: none;
+  }
+
+  .global-nav__list > li > ul a {
+    padding: 0.75rem 1rem;
+  }
 }

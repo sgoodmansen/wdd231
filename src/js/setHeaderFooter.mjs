@@ -1,4 +1,5 @@
 import { parkInfoTemplate, footerTemplate } from "./templates.mjs";
+import initNavigation from "./navigation.mjs";
 
 function setHeaderInfo(data){
 //update the disclaimer link
@@ -27,6 +28,7 @@ footer.innerHTML = footerTemplate(data);
 function setHeaderFooter(data){
     setHeaderInfo(data);
     setParkFooter(data);
+    initNavigation();
 }
 
 export default setHeaderFooter;
