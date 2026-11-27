@@ -47,16 +47,85 @@ export function alertTemplate(alert) {
 export function visitorCenterTemplate(visitorCenter) {
   return `
     <article class="visitor-center">
-      <h3>${visitorCenter.name}</h3>
+      
+      <h3>
+        <a href="visitor-center.html?id=${visitorCenter.id}">
+          ${visitorCenter.name}
+        </a>
+      </h3>
       <p>${visitorCenter.description}</p>
       <p>${visitorCenter.directionsInfo}</p>
     </article>
   `;
 }
 
+export function vcImageTemplate(image) {
+  return `
+  <li>
+    <img src="${image.url}" alt="${image.altText}" loading="lazy">
+  </li>
+  `;
+}
+
+export function listTemplate(data, contentTemplate) {
+  return `<ul>${data.map(contentTemplate).join("")}</ul>`;
+}
+
 export function activityTemplate(activity) {
   return `
     <li>${activity.name}</li>
+  `;
+}
+
+export function vcAmenityTemplate(amenity) {
+  return `<li>${amenity}</li>`;
+}
+
+export function vcAddressTemplate(address) {
+  const street = [
+    address.line1,
+    address.line2,
+    address.line3
+  ].filter(Boolean).join("<br>");
+
+  return `
+    <div class="vc-address">
+      <h3>${address.type} Address </h3>
+      <p>
+        ${street}${street ? "<br>" : ""}
+        ${address.city}, ${address.stateCode} ${address.postalCode}
+      </p>
+    </div>
+  `;
+}
+
+export function vcContactTemplate(contacts) {
+  const phone = contacts?.phoneNumbers?.[0]?.phoneNumber;
+  const email = contacts?.emailAddresses?.[0]?.emailAddress;
+
+  return `
+    <div class="vc-contact">
+      <h3>Phone</h3>
+      <p>${phone || "Phone number is not available."}</p>
+      <h3>Email</h3>
+      <p>${
+        email ? `<a href="mailto:${email}">${email}</a>`
+        : "Email address is not available."
+      }</p>
+  `;
+}
+
+export function vcDetailsTemplate(id, iconId, label, content) {
+  return `
+    <details name="vc-details" id="${id}">
+      <summary>
+        <svg class="icon" role="presentation" focusable="false">
+          <use href="/images/sprite.symbol.svg#${iconId}"></use>
+        </svg>
+        ${label}
+      </summary>
+      ${content}
+    </details>
   `;
 }
 

@@ -251,3 +251,10 @@ export function getInfoLinks(data) {
   return withUpdatedImages;
 }
 
+export async function getParkVisitorCenterDetails(id) {
+  const result = await getJson(
+    `visitorcenters?id=${encodeURIComponent(id)}`
+  );
+
+  return result.data[0];
+}
